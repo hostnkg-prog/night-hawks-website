@@ -71,13 +71,13 @@ export function JerseyShowcase() {
         </div>
         <a
           className="jersey-enquire"
-          href={organization.whatsapp}
+          href={organization.instagram}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Enquire about the jersey <span aria-hidden="true">↗</span>
+          Order via Instagram <span aria-hidden="true">↗</span>
         </a>
-        <p className="jersey-note">Message us on our official WhatsApp channel for availability and ordering information.</p>
+        <p className="jersey-note">Tap to open the official Night Hawks Instagram page and DM us for sizes, availability, and ordering details.</p>
       </div>
 
       <div className="jersey-gallery" aria-label="NHK ESPORTS jersey gallery">
