@@ -50,7 +50,6 @@ export const guilds = [
 
 export const officialCrew = [
   { name: "Askar", role: "Organization official player" },
-  { name: "Sachin", role: "Team manager" },
   { name: "Gokul", role: "Official player" },
 ];
 
