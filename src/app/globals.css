@@ -1001,3 +1001,49 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Media Updates page: balanced video cards and comfortable mobile spacing. */
+.media-updates-page { padding-inline: 24px; }
+.media-updates-shell { width: min(100%, 1360px); margin-inline: auto; }
+.media-updates-layout { align-items: start; }
+.media-updates-contact, .media-updates-broadcasts { min-width: 0; }
+.media-updates-video-card { min-width: 0; display: block; height: 100%; }
+.media-updates-thumbnail { width: 100%; aspect-ratio: 16 / 9; }
+.media-updates-video-copy { min-width: 0; overflow-wrap: anywhere; }
+.media-updates-video-copy p:last-child { line-height: 1.4; }
+.media-updates-broadcast-header > div { min-width: 0; }
+.media-updates-broadcast-header h2 { line-height: 1.08; }
+.media-updates-email { min-height: 44px; }
+@media (max-width: 900px) {
+  .media-updates-page { padding: 34px 18px 64px; }
+  .media-updates-shell { border-radius: 24px !important; padding: 22px !important; }
+  .media-updates-layout { grid-template-columns: minmax(0,1fr) !important; gap: 18px; }
+  .media-updates-contact, .media-updates-broadcasts { border-radius: 20px !important; padding: 20px !important; }
+  .media-updates-video-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+}
+@media (max-width: 560px) {
+  .media-updates-page { padding: 22px 12px 44px; }
+  .media-updates-shell { border-radius: 18px !important; padding: 14px !important; }
+  .media-updates-header { align-items: stretch; gap: 16px; margin-bottom: 22px !important; }
+  .media-updates-header > div { min-width: 0; }
+  .media-updates-title { margin-top: 9px !important; font-size: clamp(29px,8.5vw,39px) !important; line-height: 1.03 !important; overflow-wrap: anywhere; }
+  .media-updates-email { width: 100%; border-radius: 12px !important; padding: 12px 14px !important; text-align: center; }
+  .media-updates-layout { gap: 14px; }
+  .media-updates-contact, .media-updates-broadcasts { border-radius: 15px !important; padding: 14px !important; }
+  .media-updates-contact .mt-5 { margin-top: 16px; }
+  .media-updates-contact .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 14px; }
+  .media-updates-contact a { max-width: 100%; overflow-wrap: anywhere; font-size: 14px !important; }
+  .media-updates-broadcast-header { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 16px !important; }
+  .media-updates-broadcast-header h2 { font-size: 23px !important; line-height: 1.12 !important; }
+  .media-updates-broadcast-header > a { display: inline-flex; min-height: 36px; align-items: center; }
+  .media-updates-video-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .media-updates-video-card { border-radius: 15px !important; }
+  .media-updates-thumbnail { aspect-ratio: 16 / 9; }
+  .media-updates-thumbnail > span:first-child { width: 52px; height: 40px; border-radius: 10px; }
+  .media-updates-video-copy { padding: 14px !important; }
+  .media-updates-video-copy p:last-child { font-size: 15px !important; line-height: 1.4 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-updates-video-card { transition: none !important; }
+}
