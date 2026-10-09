@@ -921,3 +921,83 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Homepage motion pass: cinematic, restrained, and accessible. */
+.hero-section::after {
+  animation: home-light-sweep 14s ease-in-out infinite alternate;
+}
+.hero-copy > .eyebrow { animation: home-copy-rise 700ms 80ms both cubic-bezier(.2,.7,.2,1); }
+.hero-copy > h1 { animation: home-copy-rise 800ms 170ms both cubic-bezier(.2,.7,.2,1); }
+.hero-copy > .hero-description { animation: home-copy-rise 760ms 280ms both cubic-bezier(.2,.7,.2,1); }
+.hero-copy > .hero-actions { animation: home-copy-rise 760ms 380ms both cubic-bezier(.2,.7,.2,1); }
+.hero-copy > .hero-footnote { animation: home-copy-rise 760ms 480ms both cubic-bezier(.2,.7,.2,1); }
+.hero-visual { animation: home-art-reveal 1000ms 100ms both cubic-bezier(.2,.7,.2,1); }
+.hero-crest-art { will-change: transform; }
+.hero-event { animation: home-card-rise 800ms 480ms both cubic-bezier(.2,.7,.2,1); transition: border-color 220ms ease, background-color 220ms ease; }
+.hero-event:hover { border-left-color: var(--red); background: rgba(24, 10, 12, .97); }
+.ticker > div { animation: home-copy-rise 650ms both cubic-bezier(.2,.7,.2,1); }
+.ticker > div:nth-child(2) { animation-delay: 70ms; }
+.ticker > div:nth-child(3) { animation-delay: 140ms; }
+.ticker > div:nth-child(4) { animation-delay: 210ms; }
+.ticker > p { animation: home-copy-rise 700ms 260ms both cubic-bezier(.2,.7,.2,1); }
+.home-main .button-primary { position: relative; box-shadow: 0 0 0 rgba(255,189,8,0); transition: transform 200ms ease, background-color 200ms ease, box-shadow 240ms ease; }
+.home-main .button-primary:hover { box-shadow: 0 8px 28px rgba(255,189,8,.18); }
+.home-main .button-primary span { display: inline-block; transition: transform 200ms ease; }
+.home-main .button-primary:hover span { transform: translate(3px,-2px); }
+.collaborator-tile { transition: border-color 200ms ease, background 200ms ease, transform 220ms ease, box-shadow 220ms ease; }
+.collaborator-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+.home-upcoming-card { transition: border-color 220ms ease, background 220ms ease, transform 220ms ease; }
+.home-upcoming-card:hover { border-color: rgba(255,189,8,.45); transform: translateY(-3px); }
+.feature-band { overflow: hidden; }
+.feature-band::after { position: absolute; top: 0; right: -20%; width: 40%; height: 100%; background: linear-gradient(90deg,transparent,rgba(255,189,8,.035),transparent); content: ""; pointer-events: none; animation: feature-glint 12s ease-in-out infinite; }
+.feature-stats > div { transition: padding-left 200ms ease, border-color 200ms ease; }
+.feature-stats > div:hover { border-color: rgba(255,189,8,.5); padding-left: 8px; }
+.champion-spotlight-card { transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
+.champion-spotlight-card:hover { transform: translateY(-4px); border-color: rgba(255,189,8,.5); box-shadow: 0 14px 35px rgba(0,0,0,.2); }
+@keyframes home-copy-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes home-art-reveal {
+  from { opacity: .25; transform: translateX(18px) scale(1.015); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes home-card-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes home-light-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes feature-glint {
+  0%, 20% { transform: translateX(-120%); opacity: 0; }
+  35% { opacity: 1; }
+  65%, 100% { transform: translateX(280%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::after,
+  .hero-copy > .eyebrow,
+  .hero-copy > h1,
+  .hero-copy > .hero-description,
+  .hero-copy > .hero-actions,
+  .hero-copy > .hero-footnote,
+  .hero-visual,
+  .hero-event,
+  .ticker > div,
+  .ticker > p,
+  .feature-band::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .home-main .button-primary,
+  .home-main .button-primary span,
+  .collaborator-tile,
+  .home-upcoming-card,
+  .feature-stats > div,
+  .champion-spotlight-card {
+    transition: none !important;
+  }
+}
