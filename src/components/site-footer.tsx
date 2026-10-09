@@ -21,7 +21,7 @@ export function SiteFooter() {
           <ul>
             <li><Link href="/tournaments">Tournaments</Link></li>
             <li><Link href="/teams">Teams</Link></li>
-            <li><Link href="/news">News</Link></li>
+            <li><Link href="/news">Our Services</Link></li>
             <li><Link href="/results">Past Tournaments</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/contact">Contact</Link></li>
@@ -50,7 +50,11 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        © 2026 Night Hawks. All rights reserved.
+        <div className="footer-bottom-inner">
+          <p>© 2026 Night Hawks. All rights reserved.</p>
+          <p className="footer-bottom-tagline">One crest. One standard. No fear.</p>
+          <a className="footer-back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </footer>
   );
