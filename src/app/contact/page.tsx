@@ -17,23 +17,23 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main className="page-main">
-        <div className="rounded-[32px] border border-red-900/80 bg-[linear-gradient(135deg,#240506,#12070b_60%,#090909)] p-6 md:p-8">
-          <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <main className="page-main media-updates-page">
+        <div className="media-updates-shell rounded-[32px] border border-red-900/80 bg-[linear-gradient(135deg,#240506,#12070b_60%,#090909)] p-6 md:p-8">
+          <div className="media-updates-header mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.28em] text-[#FFC400]">Media updates</p>
-              <h1 className="mt-3 text-4xl font-black text-[#F5F5F5] md:text-5xl">Watch Night Hawks</h1>
+              <h1 className="media-updates-title mt-3 text-4xl font-black text-[#F5F5F5] md:text-5xl">Watch Night Hawks</h1>
             </div>
             <a
               href={`mailto:${organization.email}`}
-              className="inline-flex items-center justify-center rounded-full border border-[#FFC400]/70 bg-[#FFC400] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#12070b] transition hover:-translate-y-0.5 hover:bg-[#ffda4a]"
+              className="media-updates-email inline-flex items-center justify-center rounded-full border border-[#FFC400]/70 bg-[#FFC400] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#12070b] transition hover:-translate-y-0.5 hover:bg-[#ffda4a]"
             >
               Email Night Hawks
             </a>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.8fr]">
-            <div className="rounded-[26px] border border-red-900/80 bg-[#12070b]/80 p-6">
+          <div className="media-updates-layout grid gap-6 lg:grid-cols-[0.8fr_1.8fr]">
+            <div className="media-updates-contact rounded-[26px] border border-red-900/80 bg-[#12070b]/80 p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-[#FFC400]">Official contact</p>
               <div className="mt-5 space-y-4 text-sm text-[#E6DDD7]">
                 <div>
@@ -75,8 +75,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-[26px] border border-red-900/80 bg-[#0d090b]/80 p-6">
-              <div className="mb-5 flex items-center justify-between gap-3">
+            <div className="media-updates-broadcasts rounded-[26px] border border-red-900/80 bg-[#0d090b]/80 p-6">
+              <div className="media-updates-broadcast-header mb-5 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-[#FFC400]">Tournament broadcasts</p>
                   <h2 className="mt-2 text-2xl font-black text-[#F5F5F5]">Grand finals & live matches</h2>
@@ -86,18 +86,18 @@ export default function ContactPage() {
                 </a>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="media-updates-video-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {tournamentVideos.map((video) => (
                   <a
                     key={video.id}
                     href={video.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group overflow-hidden rounded-[22px] border border-red-900/80 bg-[#090909] text-left shadow-[0_0_0_1px_rgba(255,189,8,0.06)] transition hover:-translate-y-1 hover:border-[#FFC400]/80"
+                    className="media-updates-video-card group overflow-hidden rounded-[22px] border border-red-900/80 bg-[#090909] text-left shadow-[0_0_0_1px_rgba(255,189,8,0.06)] transition hover:-translate-y-1 hover:border-[#FFC400]/80"
                     aria-label={`Watch ${video.title} on YouTube`}
                   >
                     <div
-                      className="relative flex aspect-video items-center justify-center overflow-hidden bg-cover bg-center"
+                      className="media-updates-thumbnail relative flex aspect-video items-center justify-center overflow-hidden bg-cover bg-center"
                       style={{ backgroundImage: `linear-gradient(0deg,rgba(8,5,7,.48),rgba(8,5,7,.08)),url(https://img.youtube.com/vi/${video.id}/hqdefault.jpg)` }}
                       role="img"
                       aria-label={`Thumbnail for ${video.title}`}
@@ -105,7 +105,7 @@ export default function ContactPage() {
                       <span className="grid h-12 w-16 place-items-center rounded-xl bg-[#e62117] text-xl text-white shadow-lg transition group-hover:scale-110" aria-hidden="true">▶</span>
                       <span className="absolute bottom-2 right-2 rounded bg-black/80 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-white">YouTube</span>
                     </div>
-                    <div className="space-y-2 p-4">
+                    <div className="media-updates-video-copy space-y-2 p-4">
                       <p className="text-[10px] uppercase tracking-[0.2em] text-[#FFC400]">Tournament video</p>
                       <p className="text-base font-bold text-[#F5F5F5] group-hover:text-[#FFC400]">{video.title}</p>
                     </div>
