@@ -17,6 +17,24 @@ export default function ResultsPage() {
         </header>
 
         <section className="result-archive" aria-label="Past tournaments and champions">
+          <article className="past-tournament-card" key="jallikattu-star-championship">
+            <div className="past-tournament-details">
+              <div className="past-tournament-details-content">
+                <p className="results-kicker">Tournament details</p>
+                <h2>JALLIKATTU STAR CHAMPIONSHIP</h2>
+                <dl>
+                  <div><dt>Management</dt><dd>Night Hawks</dd></div>
+                  <div><dt>Slots</dt><dd>24 teams</dd></div>
+                  <div><dt>Prize pool</dt><dd>₹800</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div className="past-tournament-champion">
+              <span>Champion</span>
+              <span className="past-tournament-team-mark" aria-label="PVS Gaming team mark">PVS</span>
+              <strong>PVS GAMING</strong>
+            </div>
+          </article>
           {champions.map((result) => {
             const event = tournaments.find((tournament) => tournament.name === result.tournament);
             const prizePool = result.prizePool ?? event?.prizePool ?? result.prize;
