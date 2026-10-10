@@ -1,0 +1,47 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="50" y1="0" x2="750" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8D97B"/>
+      <stop offset="0.35" stop-color="#D9A734"/>
+      <stop offset="0.7" stop-color="#F7D77C"/>
+      <stop offset="1" stop-color="#A66A12"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6A3E0F"/>
+      <stop offset="0.5" stop-color="#B57A18"/>
+      <stop offset="1" stop-color="#563200"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" fill="#05070A"/>
+
+  <g filter="url(#shadow)">
+    <path d="M140 130L660 130L730 170L730 355L660 390L140 390L70 355L70 170L140 130Z" fill="#0C1213" stroke="url(#gold)" stroke-width="10"/>
+    <path d="M135 160H665L705 191V334L665 365H135L95 334V191L135 160Z" fill="#121A1C" stroke="url(#gold)" stroke-width="7"/>
+
+    <path d="M70 172L130 148L140 170L145 360L130 375L70 352V172Z" fill="rgba(246,191,78,0.14)"/>
+    <path d="M730 172L670 148L660 170L655 360L670 375L730 352V172Z" fill="rgba(246,191,78,0.14)"/>
+
+    <path d="M272 300L400 170L528 300" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M290 238H510" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+
+    <path d="M570 298L660 312L686 348L660 388L570 382L515 348L570 298Z" fill="#0A1012" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M128 298L38 312L12 348L38 388L128 382L183 348L128 298Z" fill="#0A1012" stroke="url(#gold)" stroke-width="6"/>
+
+    <path d="M400 128L390 91L400 58L410 91L400 128Z" fill="url(#gold)"/>
+    <path d="M400 128L416 332L384 332L400 128Z" fill="url(#gold)" opacity="0.9"/>
+
+    <path d="M185 210C225 168 271 144 330 140H470C532 144 580 170 620 210" stroke="rgba(255,212,110,0.75)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <text x="400" y="250" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="88" font-weight="900" letter-spacing="2" fill="#F5F0E8" style="paint-order: stroke; stroke: rgba(0,0,0,0.45); stroke-width: 10;">HIDDEN LEAF</text>
+    <g>
+      <rect x="245" y="288" width="310" height="72" rx="12" fill="url(#gold)"/>
+      <text x="400" y="338" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="38" font-weight="900" letter-spacing="4" fill="#0A0A0A">OFFICIAL</text>
+    </g>
+  </g>
+</svg>
