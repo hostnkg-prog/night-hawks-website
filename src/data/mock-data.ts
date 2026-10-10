@@ -67,7 +67,7 @@ export const organizationHistory = [
   {
     year: "TODAY",
     title: "The primary Night Hawks guild",
-    description: "After the original North Indian branch concludes operations, the Tamil Nadu division reclaims the primary Night Hawks title. The organization is now scaling and building a reputation for consistent, competitive esports.",
+    description: "After the original North Indian branch concludes operations, the Tamil Nadu division reclaims the primary Night Hawks title. The organization is now scaling and building a reputa[...]
   },
 ];
 
@@ -347,6 +347,18 @@ export const partners = [
 ];
 
 export const results = [
+  {
+    tournament: "JALLIKATTU KARNA CHAMPIONSHIP",
+    position: 1 as const,
+    team: "HIDDEN LEAF",
+    teamLogo: "/images/champions/hidden-leaf-official.png",
+    prize: "",
+    prizePool: "₹2,000",
+    slots: 48,
+    mode: null,
+    score: "",
+    notes: "Official Championship Winner",
+  },
   {
     tournament: "Hawks Verse Battle League",
     position: 1 as const,
