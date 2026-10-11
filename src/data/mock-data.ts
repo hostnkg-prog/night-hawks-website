@@ -467,6 +467,18 @@ export const results = [
     score: "",
     notes: "Official Championship Winner",
   },
+  {
+    tournament: "JALLIKATTU STAR CHAMPIONSHIP",
+    position: 1 as const,
+    team: "PVS GAMING",
+    teamLogo: "",
+    prize: "",
+    prizePool: "₹800",
+    slots: 24,
+    mode: null,
+    score: "",
+    notes: "Managed by Night Hawks",
+  },
 ];
 
 export const homepageSections = [
