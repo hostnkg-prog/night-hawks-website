@@ -53,7 +53,7 @@ export const organizationHistory = [
   {
     year: "2024",
     title: "Night Hawks TN begins",
-    description: 'The organization expands into Tamil Nadu through the "Night Hawks TN" sub-guild, spearheaded by NHK IMBADCOP (Jeeva Srinivasan) and NHK MUTHU (Muthu Kumar).',
+    description: 'The organization expands into Tamil Nadu through the "Night Hawks TN" sub-guild, spearheaded by NHK IMBADCOP (Jeeva Saravanan) and NHK MUTHU (Muthu Kumar).',
   },
   {
     year: "TODAY",
@@ -79,7 +79,7 @@ export const leadershipGroups = [
     people: [
       {
         handle: "NHK IMBADCOP",
-        name: "Jeeva Serinivasan",
+        name: "Jeeva Saravanan",
         role: "TN Founder & Coach",
         instagram: "https://www.instagram.com/jeeva_cristiano?stkn=MWFscTZjdXhoa2o3",
       },
