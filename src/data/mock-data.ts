@@ -62,7 +62,7 @@ export const organizationHistory = [
   {
     year: "2024",
     title: "Night Hawks TN begins",
-    description: 'The organization expands into Tamil Nadu through the "Night Hawks TN" sub-guild, spearheaded by NHK IMBADCOP (Jeeva Saravanan) and NHK MUTHU (Muthu Kumar).',
+    description: 'The organization expands into Tamil Nadu through the "Night Hawks TN" sub-guild, spearheaded by NHK IMBADCOP (Jeeva Serinivasan) and NHK MUTHU (Muthu Kumar).',
   },
   {
     year: "TODAY",
@@ -88,7 +88,7 @@ export const leadershipGroups = [
     people: [
       {
         handle: "NHK IMBADCOP",
-        name: "Jeeva Saravanan",
+        name: "Jeeva Serinivasan",
         role: "TN Founder & Coach",
         instagram: "https://www.instagram.com/jeeva_cristiano?stkn=MWFscTZjdXhoa2o3",
       },
@@ -471,7 +471,7 @@ export const results = [
     tournament: "JALLIKATTU STAR CHAMPIONSHIP",
     position: 1 as const,
     team: "PVS GAMING",
-    teamLogo: "",
+    teamLogo: "/images/champions/pvs-gaming.svg",
     prize: "",
     prizePool: "₹800",
     slots: 24,
@@ -483,7 +483,7 @@ export const results = [
     tournament: "TNFFM ESPORTS S1",
     position: 1 as const,
     team: "N3S ESPORTS",
-    teamLogo: "",
+    teamLogo: "/images/champions/n3s-esports.svg",
     prize: "",
     prizePool: "₹1,000",
     slots: 192,
