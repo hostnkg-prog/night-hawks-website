@@ -55,7 +55,7 @@ export default function TournamentsPage() {
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-[#FFC400]">No confirmed events yet</p>
             <h2 className="mt-3 text-3xl font-black text-[#F5F5F5] md:text-4xl">Upcoming tournaments will appear here.</h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#A8A8A8]">We only publish events after the details are confirmed. Follow Night Hawks for the next announcement.</p>
-            <Link href="/news" className="mt-6 inline-flex rounded-full border border-red-700 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#F5F5F5]">Latest updates</Link>
+            <Link href="/contact" className="mt-6 inline-flex rounded-full border border-red-700 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#F5F5F5]">Media updates</Link>
           </div>
         )}
       </main>
