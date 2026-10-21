@@ -3,18 +3,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { tournaments } from "@/data/mock-data";
-import { getRegistrationState } from "@/lib/tournament-registration";
-
-function displayDate(date: string) {
-  const parsed = new Date(`${date}T12:00:00+05:30`);
-  if (Number.isNaN(parsed.getTime())) return date;
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Kolkata",
-  }).format(parsed);
-}
+import { formatIndiaDate, getRegistrationState } from "@/lib/tournament-registration";
 
 export default function TournamentsPage() {
   const listedTournaments = tournaments.filter((tournament) => !["DRAFT", "CANCELLED", "COMPLETED"].includes(tournament.status));
@@ -45,7 +34,7 @@ export default function TournamentsPage() {
                   <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-red-900/60 pt-5">
                     <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Prize pool</dt><dd className="mt-1 font-bold text-[#F5F5F5]">{tournament.prizePool}</dd></div>
                     <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Entry fee</dt><dd className="mt-1 font-bold text-[#F5F5F5]">{tournament.entryFee}</dd></div>
-                    <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Tournament dates</dt><dd className="mt-1 text-sm text-[#F5F5F5]">{displayDate(tournament.tournamentStart)} – {displayDate(tournament.tournamentEnd)}</dd></div>
+                    <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Tournament dates</dt><dd className="mt-1 text-sm text-[#F5F5F5]">{formatIndiaDate(tournament.tournamentStart)} – {formatIndiaDate(tournament.tournamentEnd)}</dd></div>
                     <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Team size</dt><dd className="mt-1 text-sm text-[#F5F5F5]">{tournament.teamSize} players</dd></div>
                   </dl>
                   <div className="mt-6 flex flex-wrap gap-3">
