@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { organization, tournaments } from "@/data/mock-data";
+import { getRegistrationState } from "@/lib/tournament-registration";
 
 export default async function RegisterPage({ params }: { params: Promise<{ tournament: string }> }) {
   const { tournament: slug } = await params;
@@ -10,14 +11,8 @@ export default async function RegisterPage({ params }: { params: Promise<{ tourn
 
   if (!currentTournament) notFound();
 
-  const today = new Date().toISOString().slice(0, 10);
-  const registrationOpen =
-    (currentTournament.status === "REGISTRATION_OPEN" ||
-      currentTournament.status === "REGISTRATION_CLOSING") &&
-    currentTournament.registrationStart <= today &&
-    currentTournament.registrationEnd >= today;
+  const { openByStatusAndDate: registrationOpen, canRegister } = getRegistrationState(currentTournament);
   const registrationUrl = currentTournament.registrationUrl.trim();
-  const canRegister = registrationOpen && registrationUrl.length > 0;
 
   return (
     <>
