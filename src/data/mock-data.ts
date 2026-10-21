@@ -143,126 +143,38 @@ export const leadershipGroups = [
   },
 ];
 
-export const tournaments = [
-  {
-    id: "t-1001",
-    slug: "night-hawks-championship",
-    name: "Night Hawks Championship",
-    game: "Example Game",
-    status: "REGISTRATION_OPEN" as TournamentStatus,
-    registrationUrl: "", // Add this tournament's Google Form URL when it is ready.
-    prizePool: "₹50,000",
-    entryFee: "₹999",
-    platform: "PC",
-    region: "Pan-India",
-    format: "Team-based Knockout",
-    teamSize: 5,
-    maxTeams: 32,
-    registrationStart: "2026-09-15",
-    registrationEnd: "2026-09-30",
-    tournamentStart: "2026-10-06",
-    tournamentEnd: "2026-10-12",
-    featured: true,
-    shortDescription: "Elite LAN-style tournament for teams ready to compete for the crown.",
-    description:
-      "Night Hawks Championship is a premium competitive event featuring a full tournament structure, team check-ins, and a prize pool built for serious contenders.",
-    banner: "/images/tournament-banner.jpg",
-    logo: "/images/tournament-logo.png",
-    rules: [
-      { title: "Eligibility", content: "Open to registered rosters with active team captains and full legal compliance." },
-      { title: "Registration", content: "All teams must complete registration before 11:59 PM on the deadline." },
-      { title: "Match Rules", content: "Matches follow official tournament settings and server rules announced before kickoff." },
-    ],
-    schedule: [
-      { stage: "Registration Opens", date: "2026-09-15", time: "10:00 AM", status: "Open" },
-      { stage: "Team Check-in", date: "2026-10-05", time: "5:00 PM", status: "Upcoming" },
-      { stage: "Group Stage", date: "2026-10-06", time: "12:00 PM", status: "Scheduled" },
-      { stage: "Semi Final", date: "2026-10-10", time: "6:00 PM", status: "Scheduled" },
-      { stage: "Grand Final", date: "2026-10-12", time: "7:30 PM", status: "Finale" },
-    ],
-    prizes: [
-      { position: 1, amount: "₹25,000", description: "Champion prize" },
-      { position: 2, amount: "₹15,000", description: "Runner-up prize" },
-      { position: 3, amount: "₹10,000", description: "Third place prize" },
-    ],
-    teamCount: 18,
-  },
-  {
-    id: "t-1002",
-    slug: "midnight-showdown",
-    name: "Midnight Showdown",
-    game: "Battle Arena",
-    status: "UPCOMING" as TournamentStatus,
-    registrationUrl: "", // Add this tournament's Google Form URL when it is ready.
-    prizePool: "₹35,000",
-    entryFee: "₹799",
-    platform: "PC / Console",
-    region: "South Asia",
-    format: "Double Elimination",
-    teamSize: 5,
-    maxTeams: 24,
-    registrationStart: "2026-10-01",
-    registrationEnd: "2026-10-18",
-    tournamentStart: "2026-10-25",
-    tournamentEnd: "2026-10-31",
-    featured: false,
-    shortDescription: "Fast, intense action with a late-night tournament focus.",
-    description:
-      "A structured tournament for ambitious teams aiming to prove their mettle under pressure and strong competition.",
-    banner: "/images/tournament-banner-2.jpg",
-    logo: "/images/tournament-logo-2.png",
-    rules: [
-      { title: "Eligibility", content: "Players must be on the active roster on the day of registration." },
-      { title: "Conduct", content: "Zero tolerance for toxic behavior or abuse during official matches." },
-    ],
-    schedule: [
-      { stage: "Registration Opens", date: "2026-10-01", time: "9:00 AM", status: "Open" },
-      { stage: "Group Stage", date: "2026-10-25", time: "2:00 PM", status: "Scheduled" },
-      { stage: "Playoffs", date: "2026-10-29", time: "5:00 PM", status: "Scheduled" },
-    ],
-    prizes: [
-      { position: 1, amount: "₹18,000", description: "Champion" },
-      { position: 2, amount: "₹10,000", description: "Runner-up" },
-    ],
-    teamCount: 14,
-  },
-  {
-    id: "t-1003",
-    slug: "night-hawks-open",
-    name: "Night Hawks Open",
-    game: "Multiplayer FPS",
-    status: "LIVE" as TournamentStatus,
-    registrationUrl: "", // Add this tournament's Google Form URL when it is ready.
-    prizePool: "₹20,000",
-    entryFee: "₹499",
-    platform: "PC",
-    region: "India",
-    format: "Round Robin + Playoffs",
-    teamSize: 5,
-    maxTeams: 16,
-    registrationStart: "2026-08-01",
-    registrationEnd: "2026-08-15",
-    tournamentStart: "2026-08-16",
-    tournamentEnd: "2026-08-24",
-    featured: false,
-    shortDescription: "A live event bringing together the most active squads in the current season.",
-    description: "The Night Hawks Open is a live tournament environment built for a competitive, high-energy season.",
-    banner: "/images/tournament-banner-3.jpg",
-    logo: "/images/tournament-logo-3.png",
-    rules: [{ title: "Game Settings", content: "All matches use official setup and map rotation decisions." }],
-    schedule: [
-      { stage: "Group Stage", date: "2026-08-16", time: "1:00 PM", status: "Live" },
-      { stage: "Quarter Final", date: "2026-08-20", time: "6:00 PM", status: "Upcoming" },
-      { stage: "Finals", date: "2026-08-24", time: "7:00 PM", status: "Finale" },
-    ],
-    prizes: [
-      { position: 1, amount: "₹10,000", description: "Champion" },
-      { position: 2, amount: "₹6,000", description: "Runner up" },
-      { position: 3, amount: "₹4,000", description: "Third place" },
-    ],
-    teamCount: 12,
-  },
-];
+export type Tournament = {
+  id: string;
+  slug: string;
+  name: string;
+  game: string;
+  status: TournamentStatus;
+  registrationUrl: string;
+  prizePool: string;
+  entryFee: string;
+  platform: string;
+  region: string;
+  format: string;
+  teamSize: number;
+  maxTeams: number;
+  registrationStart: string;
+  registrationEnd: string;
+  tournamentStart: string;
+  tournamentEnd: string;
+  featured: boolean;
+  shortDescription: string;
+  description: string;
+  banner: string;
+  logo: string;
+  rules: { title: string; content: string }[];
+  schedule: { stage: string; date: string; time: string; status: string }[];
+  prizes: { position: number; amount: string; description: string }[];
+  teamCount: number;
+};
+
+// Keep this empty until Night Hawks confirms real event details and a real registration form.
+// Never publish sample tournaments or made-up dates, fees, prizes, or team counts.
+export const tournaments: Tournament[] = [];
 
 export const teams = [
   {
