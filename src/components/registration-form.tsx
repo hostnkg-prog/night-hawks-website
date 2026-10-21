@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type RegistrationFormProps = {
   tournamentName: string;
@@ -15,7 +15,7 @@ const labelClass = "mb-2 block text-xs uppercase tracking-[0.2em] text-[#A8A8A8]
 export function RegistrationForm({ tournamentName, contactEmail }: RegistrationFormProps) {
   const [message, setMessage] = useState("");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
 
