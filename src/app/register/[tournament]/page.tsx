@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { organization, tournaments } from "@/data/mock-data";
-import { getRegistrationState } from "@/lib/tournament-registration";
+import { formatIndiaDate, getRegistrationState } from "@/lib/tournament-registration";
 
 export default async function RegisterPage({ params }: { params: Promise<{ tournament: string }> }) {
   const { tournament: slug } = await params;
@@ -32,7 +32,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ tourn
           <div className="mt-6 grid gap-3 rounded-2xl border border-white/10 bg-black/20 p-4 text-sm sm:grid-cols-3">
             <div><p className="text-xs uppercase tracking-wider text-[#888]">Game</p><p className="mt-1 font-semibold text-[#F5F5F5]">{currentTournament.game}</p></div>
             <div><p className="text-xs uppercase tracking-wider text-[#888]">Team size</p><p className="mt-1 font-semibold text-[#F5F5F5]">{currentTournament.teamSize} players</p></div>
-            <div><p className="text-xs uppercase tracking-wider text-[#888]">Registration closes</p><p className="mt-1 font-semibold text-[#F5F5F5]">{currentTournament.registrationEnd}</p></div>
+            <div><p className="text-xs uppercase tracking-wider text-[#888]">Registration closes</p><p className="mt-1 font-semibold text-[#F5F5F5]">{formatIndiaDate(currentTournament.registrationEnd)}</p></div>
           </div>
 
           {canRegister ? (
