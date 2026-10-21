@@ -380,7 +380,7 @@ a { transition: color 160ms ease, background-color 160ms ease, border-color 160m
 .past-tournament-details dd { margin: 0; color: #eee4de; font-size: 11px; font-weight: 600; line-height: 1.45; }
 .past-tournament-champion { display: grid; justify-items: center; gap: 9px; border-left: 1px solid var(--line); padding-left: 25px; text-align: center; }
 .past-tournament-champion > span { color: var(--gold); font-size: 8px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-.past-tournament-champion img { width: 112px; height: 112px; border: 1px solid rgba(255,189,8,.32); border-radius: 14px; object-fit: cover; }
+.past-tournament-champion img { width: 112px; height: 112px; padding: 4px; border: 1px solid rgba(255,189,8,.32); border-radius: 14px; background: #0b0710; object-fit: contain; object-position: center; }
 .past-tournament-team-mark { display: grid; width: 112px; height: 112px; place-items: center; border: 1px solid rgba(255,189,8,.42); border-radius: 14px; background: radial-gradient(circle at 25% 20%,rgba(255,189,8,.2),transparent 50%),linear-gradient(145deg,#2b1c20,#10090b); color: var(--gold); font-family: var(--font-display),sans-serif; font-size: 27px; font-weight: 900; letter-spacing: .06em; }
 .past-tournament-champion strong { color: var(--text); font-family: var(--font-display),sans-serif; font-size: 17px; line-height: 1.1; text-transform: uppercase; }
 .result-team-logo-fallback { display: grid; flex: 0 0 56px; place-items: center; border: 1px solid rgba(255,189,8,.42); border-radius: 50%; background: linear-gradient(145deg,#2b1c20,#10090b); color: var(--gold); font-size: 12px; font-weight: 900; }
