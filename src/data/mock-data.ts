@@ -8,14 +8,6 @@ export type TournamentStatus =
   | "COMPLETED"
   | "CANCELLED";
 
-export type NewsCategory =
-  | "Tournament Announcement"
-  | "Tournament Result"
-  | "Team Announcement"
-  | "Player Announcement"
-  | "Organization News"
-  | "Community News";
-
 export const organization = {
   name: "Night Hawks",
   established: 2019,
@@ -27,7 +19,6 @@ export const organization = {
   mission: "Give ambitious players the structure, competition, and community to bring their best game.",
   vision: "Build a name that stands for discipline, courage, and unforgettable competition.",
   email: "nhktamilnadu@gmail.com",
-  phone: "+91 98765 43210",
   discord: "https://discord.gg/fen3pEhAnR",
   instagram: "https://www.instagram.com/nighthawks_ffm?stkn=MXV4Z3Vlc3BwaTc5eg==",
   instagramEsports: "https://www.instagram.com/nhk_esports_ffm?mdxt=MWhvZm80YW4yMjQwaw==",
@@ -62,7 +53,7 @@ export const organizationHistory = [
   {
     year: "2024",
     title: "Night Hawks TN begins",
-    description: 'The organization expands into Tamil Nadu through the "Night Hawks TN" sub-guild, spearheaded by NHK IMBADCOP (Jeeva Srinivasan) and NHK MUTHU (Muthu Kumar).',
+    description: 'The organization expands into Tamil Nadu through the "Night Hawks TN" sub-guild, spearheaded by NHK IMBADCOP (Jeeva Saravanan) and NHK MUTHU (Muthu Kumar).',
   },
   {
     year: "TODAY",
@@ -88,7 +79,7 @@ export const leadershipGroups = [
     people: [
       {
         handle: "NHK IMBADCOP",
-        name: "Jeeva Serinivasan",
+        name: "Jeeva Saravanan",
         role: "TN Founder & Coach",
         instagram: "https://www.instagram.com/jeeva_cristiano?stkn=MWFscTZjdXhoa2o3",
       },
@@ -143,208 +134,32 @@ export const leadershipGroups = [
   },
 ];
 
-export const tournaments = [
-  {
-    id: "t-1001",
-    slug: "night-hawks-championship",
-    name: "Night Hawks Championship",
-    game: "Example Game",
-    status: "REGISTRATION_OPEN" as TournamentStatus,
-    prizePool: "₹50,000",
-    entryFee: "₹999",
-    platform: "PC",
-    region: "Pan-India",
-    format: "Team-based Knockout",
-    teamSize: 5,
-    maxTeams: 32,
-    registrationStart: "2026-09-15",
-    registrationEnd: "2026-09-30",
-    tournamentStart: "2026-10-06",
-    tournamentEnd: "2026-10-12",
-    featured: true,
-    shortDescription: "Elite LAN-style tournament for teams ready to compete for the crown.",
-    description:
-      "Night Hawks Championship is a premium competitive event featuring a full tournament structure, team check-ins, and a prize pool built for serious contenders.",
-    banner: "/images/tournament-banner.jpg",
-    logo: "/images/tournament-logo.png",
-    rules: [
-      { title: "Eligibility", content: "Open to registered rosters with active team captains and full legal compliance." },
-      { title: "Registration", content: "All teams must complete registration before 11:59 PM on the deadline." },
-      { title: "Match Rules", content: "Matches follow official tournament settings and server rules announced before kickoff." },
-    ],
-    schedule: [
-      { stage: "Registration Opens", date: "2026-09-15", time: "10:00 AM", status: "Open" },
-      { stage: "Team Check-in", date: "2026-10-05", time: "5:00 PM", status: "Upcoming" },
-      { stage: "Group Stage", date: "2026-10-06", time: "12:00 PM", status: "Scheduled" },
-      { stage: "Semi Final", date: "2026-10-10", time: "6:00 PM", status: "Scheduled" },
-      { stage: "Grand Final", date: "2026-10-12", time: "7:30 PM", status: "Finale" },
-    ],
-    prizes: [
-      { position: 1, amount: "₹25,000", description: "Champion prize" },
-      { position: 2, amount: "₹15,000", description: "Runner-up prize" },
-      { position: 3, amount: "₹10,000", description: "Third place prize" },
-    ],
-    teamCount: 18,
-  },
-  {
-    id: "t-1002",
-    slug: "midnight-showdown",
-    name: "Midnight Showdown",
-    game: "Battle Arena",
-    status: "UPCOMING" as TournamentStatus,
-    prizePool: "₹35,000",
-    entryFee: "₹799",
-    platform: "PC / Console",
-    region: "South Asia",
-    format: "Double Elimination",
-    teamSize: 5,
-    maxTeams: 24,
-    registrationStart: "2026-10-01",
-    registrationEnd: "2026-10-18",
-    tournamentStart: "2026-10-25",
-    tournamentEnd: "2026-10-31",
-    featured: false,
-    shortDescription: "Fast, intense action with a late-night tournament focus.",
-    description:
-      "A structured tournament for ambitious teams aiming to prove their mettle under pressure and strong competition.",
-    banner: "/images/tournament-banner-2.jpg",
-    logo: "/images/tournament-logo-2.png",
-    rules: [
-      { title: "Eligibility", content: "Players must be on the active roster on the day of registration." },
-      { title: "Conduct", content: "Zero tolerance for toxic behavior or abuse during official matches." },
-    ],
-    schedule: [
-      { stage: "Registration Opens", date: "2026-10-01", time: "9:00 AM", status: "Open" },
-      { stage: "Group Stage", date: "2026-10-25", time: "2:00 PM", status: "Scheduled" },
-      { stage: "Playoffs", date: "2026-10-29", time: "5:00 PM", status: "Scheduled" },
-    ],
-    prizes: [
-      { position: 1, amount: "₹18,000", description: "Champion" },
-      { position: 2, amount: "₹10,000", description: "Runner-up" },
-    ],
-    teamCount: 14,
-  },
-  {
-    id: "t-1003",
-    slug: "night-hawks-open",
-    name: "Night Hawks Open",
-    game: "Multiplayer FPS",
-    status: "LIVE" as TournamentStatus,
-    prizePool: "₹20,000",
-    entryFee: "₹499",
-    platform: "PC",
-    region: "India",
-    format: "Round Robin + Playoffs",
-    teamSize: 5,
-    maxTeams: 16,
-    registrationStart: "2026-08-01",
-    registrationEnd: "2026-08-15",
-    tournamentStart: "2026-08-16",
-    tournamentEnd: "2026-08-24",
-    featured: false,
-    shortDescription: "A live event bringing together the most active squads in the current season.",
-    description: "The Night Hawks Open is a live tournament environment built for a competitive, high-energy season.",
-    banner: "/images/tournament-banner-3.jpg",
-    logo: "/images/tournament-logo-3.png",
-    rules: [{ title: "Game Settings", content: "All matches use official setup and map rotation decisions." }],
-    schedule: [
-      { stage: "Group Stage", date: "2026-08-16", time: "1:00 PM", status: "Live" },
-      { stage: "Quarter Final", date: "2026-08-20", time: "6:00 PM", status: "Upcoming" },
-      { stage: "Finals", date: "2026-08-24", time: "7:00 PM", status: "Finale" },
-    ],
-    prizes: [
-      { position: 1, amount: "₹10,000", description: "Champion" },
-      { position: 2, amount: "₹6,000", description: "Runner up" },
-      { position: 3, amount: "₹4,000", description: "Third place" },
-    ],
-    teamCount: 12,
-  },
-];
+export type Tournament = {
+  slug: string;
+  name: string;
+  game: string;
+  status: TournamentStatus;
+  registrationUrl: string;
+  prizePool: string;
+  entryFee: string;
+  region: string;
+  format: string;
+  teamSize: number;
+  maxTeams: number;
+  registrationStart: string;
+  registrationEnd: string;
+  tournamentStart: string;
+  tournamentEnd: string;
+  shortDescription: string;
+  description: string;
+  rules: { title: string; content: string }[];
+  schedule: { stage: string; date: string; time: string; status: string }[];
+  prizes: { position: number; amount: string; description: string }[];
+};
 
-export const teams = [
-  {
-    slug: "night-hawks-elite",
-    name: "Night Hawks Elite",
-    game: "Example Game",
-    region: "India",
-    description: "Our flagship roster for high-level competitive play and team strategy.",
-    logo: "/images/team-logo-1.png",
-    banner: "/images/team-banner-1.jpg",
-    status: "Active",
-    players: [
-      { name: "Aarav Chawla", role: "IGL", ign: "Aarav", image: "/images/player-1.png" },
-      { name: "Rohit Nair", role: "Entry Fragger", ign: "Rook", image: "/images/player-2.png" },
-      { name: "Suhail Khan", role: "Support", ign: "Mako", image: "/images/player-3.png" },
-    ],
-  },
-  {
-    slug: "midnight-wolves",
-    name: "Midnight Wolves",
-    game: "Battle Arena",
-    region: "South Asia",
-    description: "An agile competitive unit built for quick adaptation and explosive play.",
-    logo: "/images/team-logo-2.png",
-    banner: "/images/team-banner-2.jpg",
-    status: "Active",
-    players: [
-      { name: "Kabir Mehta", role: "Controller", ign: "Vanta", image: "/images/player-4.png" },
-      { name: "Zayan Ali", role: "Duelist", ign: "Jolt", image: "/images/player-5.png" },
-    ],
-  },
-  {
-    slug: "shadow-assemblage",
-    name: "Shadow Assemblage",
-    game: "Multiplayer FPS",
-    region: "India",
-    description: "A growing roster invested in tactical execution and disciplined teamwork.",
-    logo: "/images/team-logo-3.png",
-    banner: "/images/team-banner-3.jpg",
-    status: "Development",
-    players: [
-      { name: "Ishaan Rao", role: "Sniper", ign: "Ghost", image: "/images/player-6.png" },
-    ],
-  },
-];
-
-export const newsItems = [
-  {
-    slug: "night-hawks-championship-announced",
-    title: "Night Hawks Championship announced",
-    category: "Tournament Announcement" as NewsCategory,
-    shortDescription: "The first major Night Hawks season event is now open for registration.",
-    content: "Night Hawks has opened registration for the first major event of the season.",
-    author: "Night Hawks Team",
-    publishedDate: "2026-09-12",
-    featured: true,
-  },
-  {
-    slug: "new-roster-signings",
-    title: "New roster signings strengthen the 2026 campaign",
-    category: "Team Announcement" as NewsCategory,
-    shortDescription: "Our latest additions bring depth and experience to the competitive roster.",
-    content: "Night Hawks has added new players to strengthen the competitive core for the upcoming season.",
-    author: "Night Hawks Team",
-    publishedDate: "2026-09-05",
-    featured: false,
-  },
-  {
-    slug: "community-giveaway",
-    title: "Community giveaway and watch-party highlights",
-    category: "Community News" as NewsCategory,
-    shortDescription: "The community drops in for exclusive rewards and match-day experiences.",
-    content: "Fans can join the Night Hawks watch party and share in the excitement of the next live event.",
-    author: "Night Hawks Team",
-    publishedDate: "2026-08-28",
-    featured: false,
-  },
-];
-
-export const partners = [
-  { name: "Frostbyte", website: "https://example.com", description: "Hardware partner", displayOrder: 1, featured: true },
-  { name: "Signal Labs", website: "https://example.com", description: "Performance tech partner", displayOrder: 2, featured: true },
-  { name: "Astra Energy", website: "https://example.com", description: "Energy sponsor", displayOrder: 3, featured: false },
-  { name: "Apex Gear", website: "https://example.com", description: "Equipment partner", displayOrder: 4, featured: false },
-];
+// Keep this empty until Night Hawks confirms real event details and a real registration form.
+// Never publish sample tournaments or made-up dates, fees, prizes, or team counts.
+export const tournaments: Tournament[] = [];
 
 export const results = [
   {
@@ -471,7 +286,7 @@ export const results = [
     tournament: "JALLIKATTU STAR CHAMPIONSHIP",
     position: 1 as const,
     team: "PVS GAMING",
-    teamLogo: "",
+    teamLogo: "/images/champions/Pvs%20Gaming.png",
     prize: "",
     prizePool: "₹800",
     slots: 24,
@@ -483,7 +298,7 @@ export const results = [
     tournament: "TNFFM ESPORTS S1",
     position: 1 as const,
     team: "N3S ESPORTS",
-    teamLogo: "",
+    teamLogo: "/images/champions/N3s%20esports.jpg",
     prize: "",
     prizePool: "₹1,000",
     slots: 192,
@@ -493,20 +308,3 @@ export const results = [
   },
 ];
 
-export const homepageSections = [
-  { title: "Featured Tournament", enabled: true, order: 1 },
-  { title: "Upcoming Tournaments", enabled: true, order: 2 },
-  { title: "Results", enabled: true, order: 3 },
-  { title: "Teams", enabled: true, order: 4 },
-  { title: "News", enabled: true, order: 5 },
-  { title: "Partners", enabled: true, order: 6 },
-];
-
-export const adminStats = [
-  { label: "Active Tournaments", value: "08" },
-  { label: "Registrations", value: "186" },
-  { label: "Teams", value: "14" },
-  { label: "Players", value: "72" },
-  { label: "News Articles", value: "27" },
-  { label: "Partners", value: "12" },
-];

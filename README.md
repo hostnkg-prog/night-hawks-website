@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Night Hawks Esports Website
 
-## Getting Started
+Official website for Night Hawks Esports, a Tamil Nadu gaming and esports organization. Built with Next.js, React, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Run locally
+
+Requirements: Node.js and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Main pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — organization overview and featured past champions
+- `/about` — organization history, guilds, leadership, and crew
+- `/collaborators` — official collaborators
+- `/teams` — official jersey showcase
+- `/news` — organization services
+- `/contact` — media updates, broadcasts, and contact links
+- `/results` — past tournament champions
+- `/tournaments` — upcoming and active tournament listings
 
-## Learn More
+## Tournament publishing
 
-To learn more about Next.js, take a look at the following resources:
+Tournament records live in `src/data/mock-data.ts`. The list intentionally remains empty until Night Hawks confirms the event details. Do not add demo names, invented dates, fees, prize pools, team counts, or registration URLs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For each confirmed event:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Add the complete and verified tournament record.
+2. Create its Google Form and copy the public responder URL (a `forms.gle` link or Google Forms `viewform` URL).
+3. Add that URL to the tournament's `registrationUrl`.
+4. Set the correct registration status and the real registration start/end dates.
+5. Preview the feature branch and test the listing, detail page, and registration button before merging to `main`.
 
-## Deploy on Vercel
+The site validates the form URL and registration dates in India time. It does not store submissions. Google Forms and its linked Google Sheet manage responses. Never use a Google Forms owner/editor URL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment workflow
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use a feature branch for changes, inspect its Vercel preview, and merge into `main` only after verification and approval.
