@@ -314,11 +314,3 @@ export const results = [
   },
 ];
 
-
-  { title: "Featured Tournament", enabled: true, order: 1 },
-  { title: "Upcoming Tournaments", enabled: true, order: 2 },
-  { title: "Results", enabled: true, order: 3 },
-  { title: "Teams", enabled: true, order: 4 },
-  { title: "News", enabled: true, order: 5 },
-  { title: "Partners", enabled: true, order: 6 },
-];
