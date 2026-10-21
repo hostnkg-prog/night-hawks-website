@@ -135,7 +135,6 @@ export const leadershipGroups = [
 ];
 
 export type Tournament = {
-  id: string;
   slug: string;
   name: string;
   game: string;
@@ -143,7 +142,6 @@ export type Tournament = {
   registrationUrl: string;
   prizePool: string;
   entryFee: string;
-  platform: string;
   region: string;
   format: string;
   teamSize: number;
@@ -152,15 +150,11 @@ export type Tournament = {
   registrationEnd: string;
   tournamentStart: string;
   tournamentEnd: string;
-  featured: boolean;
   shortDescription: string;
   description: string;
-  banner: string;
-  logo: string;
   rules: { title: string; content: string }[];
   schedule: { stage: string; date: string; time: string; status: string }[];
   prizes: { position: number; amount: string; description: string }[];
-  teamCount: number;
 };
 
 // Keep this empty until Night Hawks confirms real event details and a real registration form.
