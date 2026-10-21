@@ -39,7 +39,7 @@ export default function AdminPage() {
             <h2 className="text-2xl font-black text-[#F5F5F5]">Quick Access</h2>
             <div className="mt-6 grid gap-3 text-sm text-[#F5F5F5]">
               <Link href="/tournaments" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Tournaments</Link>
-              <Link href="/register" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Registration</Link>
+              <Link href="/collaborators" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Collaborators</Link>
               <Link href="/teams" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Teams &amp; Jersey</Link>
               <Link href="/news" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Services &amp; News</Link>
             </div>
