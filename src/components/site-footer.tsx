@@ -20,7 +20,7 @@ export function SiteFooter() {
           <h2>Explore</h2>
           <ul>
             <li><Link href="/tournaments">Tournaments</Link></li>
-            <li><Link href="/teams">Teams</Link></li>
+            <li><Link href="/teams">Official Jersey</Link></li>
             <li><Link href="/news">Our Services</Link></li>
             <li><Link href="/results">Past Tournaments</Link></li>
             <li><Link href="/about">About</Link></li>
@@ -42,8 +42,6 @@ export function SiteFooter() {
         <div className="footer-column">
           <h2>Get in touch</h2>
           <ul>
-            <li><Link href="/privacy">Privacy Policy</Link></li>
-            <li><Link href="/terms">Terms & Conditions</Link></li>
             <li><a href={`mailto:${organization.email}`}>{organization.email}</a></li>
             <li><Link href="/contact">Contact Night Hawks</Link></li>
           </ul>
