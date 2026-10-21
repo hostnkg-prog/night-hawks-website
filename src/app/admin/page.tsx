@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { adminStats } from "@/data/mock-data";
@@ -12,7 +13,7 @@ export default function AdminPage() {
             <p className="text-xs uppercase tracking-[0.28em] text-[#FFC400]">Admin Dashboard</p>
             <h1 className="mt-2 text-4xl font-black text-[#F5F5F5]">Overview</h1>
           </div>
-          <span className="rounded-full border border-[#FFC400] bg-[#FFC400]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFC400]">Protected</span>
+          <span className="rounded-full border border-[#FFC400] bg-[#FFC400]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFC400]">Overview only</span>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -37,10 +38,10 @@ export default function AdminPage() {
           <div className="rounded-3xl border border-red-900/80 bg-[#12070b] p-6">
             <h2 className="text-2xl font-black text-[#F5F5F5]">Quick Access</h2>
             <div className="mt-6 grid gap-3 text-sm text-[#F5F5F5]">
-              <button className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left">Tournaments</button>
-              <button className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left">Registrations</button>
-              <button className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left">Teams</button>
-              <button className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left">News</button>
+              <Link href="/tournaments" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Tournaments</Link>
+              <Link href="/register" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Registration</Link>
+              <Link href="/teams" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Teams &amp; Jersey</Link>
+              <Link href="/news" className="rounded-xl border border-red-900/80 bg-[#090909] px-4 py-3 text-left transition hover:border-[#FFC400]/70 hover:text-[#FFC400]">Services &amp; News</Link>
             </div>
           </div>
         </div>
