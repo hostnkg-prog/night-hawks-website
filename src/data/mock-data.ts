@@ -150,6 +150,7 @@ export const tournaments = [
     name: "Night Hawks Championship",
     game: "Example Game",
     status: "REGISTRATION_OPEN" as TournamentStatus,
+    registrationUrl: "", // Add this tournament's Google Form URL when it is ready.
     prizePool: "₹50,000",
     entryFee: "₹999",
     platform: "PC",
@@ -192,6 +193,7 @@ export const tournaments = [
     name: "Midnight Showdown",
     game: "Battle Arena",
     status: "UPCOMING" as TournamentStatus,
+    registrationUrl: "", // Add this tournament's Google Form URL when it is ready.
     prizePool: "₹35,000",
     entryFee: "₹799",
     platform: "PC / Console",
@@ -230,6 +232,7 @@ export const tournaments = [
     name: "Night Hawks Open",
     game: "Multiplayer FPS",
     status: "LIVE" as TournamentStatus,
+    registrationUrl: "", // Add this tournament's Google Form URL when it is ready.
     prizePool: "₹20,000",
     entryFee: "₹499",
     platform: "PC",
