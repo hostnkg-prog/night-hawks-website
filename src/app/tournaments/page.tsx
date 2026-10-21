@@ -17,7 +17,7 @@ function displayDate(date: string) {
 }
 
 export default function TournamentsPage() {
-  const listedTournaments = tournaments.filter((tournament) => tournament.status !== "DRAFT" && tournament.status !== "CANCELLED");
+  const listedTournaments = tournaments.filter((tournament) => !["DRAFT", "CANCELLED", "COMPLETED"].includes(tournament.status));
 
   return (
     <>
