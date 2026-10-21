@@ -221,38 +221,19 @@ export const teams = [
   },
 ];
 
-export const newsItems = [
-  {
-    slug: "night-hawks-championship-announced",
-    title: "Night Hawks Championship announced",
-    category: "Tournament Announcement" as NewsCategory,
-    shortDescription: "The first major Night Hawks season event is now open for registration.",
-    content: "Night Hawks has opened registration for the first major event of the season.",
-    author: "Night Hawks Team",
-    publishedDate: "2026-09-12",
-    featured: true,
-  },
-  {
-    slug: "new-roster-signings",
-    title: "New roster signings strengthen the 2026 campaign",
-    category: "Team Announcement" as NewsCategory,
-    shortDescription: "Our latest additions bring depth and experience to the competitive roster.",
-    content: "Night Hawks has added new players to strengthen the competitive core for the upcoming season.",
-    author: "Night Hawks Team",
-    publishedDate: "2026-09-05",
-    featured: false,
-  },
-  {
-    slug: "community-giveaway",
-    title: "Community giveaway and watch-party highlights",
-    category: "Community News" as NewsCategory,
-    shortDescription: "The community drops in for exclusive rewards and match-day experiences.",
-    content: "Fans can join the Night Hawks watch party and share in the excitement of the next live event.",
-    author: "Night Hawks Team",
-    publishedDate: "2026-08-28",
-    featured: false,
-  },
-];
+export type NewsItem = {
+  slug: string;
+  title: string;
+  category: NewsCategory;
+  shortDescription: string;
+  content: string;
+  author: string;
+  publishedDate: string;
+  featured: boolean;
+};
+
+// No news articles are published until real announcements are provided.
+export const newsItems: NewsItem[] = [];
 
 export const partners = [
   { name: "Frostbyte", website: "https://example.com", description: "Hardware partner", displayOrder: 1, featured: true },
@@ -415,13 +396,4 @@ export const homepageSections = [
   { title: "Teams", enabled: true, order: 4 },
   { title: "News", enabled: true, order: 5 },
   { title: "Partners", enabled: true, order: 6 },
-];
-
-export const adminStats = [
-  { label: "Active Tournaments", value: "08" },
-  { label: "Registrations", value: "186" },
-  { label: "Teams", value: "14" },
-  { label: "Players", value: "72" },
-  { label: "News Articles", value: "27" },
-  { label: "Partners", value: "12" },
 ];
