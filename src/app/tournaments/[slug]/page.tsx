@@ -5,6 +5,17 @@ import { SiteHeader } from "@/components/site-header";
 import { tournaments } from "@/data/mock-data";
 import { getRegistrationState } from "@/lib/tournament-registration";
 
+function formatDate(date: string) {
+  const parsed = new Date(`${date}T12:00:00+05:30`);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(parsed);
+}
+
 export default async function TournamentDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tournament = tournaments.find((item) => item.slug === slug);
@@ -69,7 +80,7 @@ export default async function TournamentDetailPage({ params }: { params: Promise
               {tournament.schedule.map((item) => (
                 <div key={item.stage} className="border-l-2 border-[#FFC400] pl-4">
                   <div className="text-xs uppercase tracking-[0.2em] text-[#FFC400]">{item.stage}</div>
-                  <div className="mt-2 text-sm text-[#A8A8A8]">{item.date} • {item.time}</div>
+                  <div className="mt-2 text-sm text-[#A8A8A8]">{formatDate(item.date)} • {item.time}</div>
                 </div>
               ))}
             </div>
@@ -92,8 +103,8 @@ export default async function TournamentDetailPage({ params }: { params: Promise
           <div className="rounded-3xl border border-red-900/80 bg-[#12070b] p-6">
             <h2 className="text-2xl font-black text-[#F5F5F5]">Registration</h2>
             <div className="mt-6 space-y-4 text-sm text-[#A8A8A8]">
-              <div>Registration Start: {tournament.registrationStart}</div>
-              <div>Registration End: {tournament.registrationEnd}</div>
+              <div>Registration Start: {formatDate(tournament.registrationStart)}</div>
+              <div>Registration End: {formatDate(tournament.registrationEnd)}</div>
               <div>Team Size: {tournament.teamSize}</div>
               <div>Max Teams: {tournament.maxTeams}</div>
             </div>
