@@ -8,14 +8,6 @@ export type TournamentStatus =
   | "COMPLETED"
   | "CANCELLED";
 
-export type NewsCategory =
-  | "Tournament Announcement"
-  | "Tournament Result"
-  | "Team Announcement"
-  | "Player Announcement"
-  | "Organization News"
-  | "Community News";
-
 export const organization = {
   name: "Night Hawks",
   established: 2019,
@@ -27,7 +19,6 @@ export const organization = {
   mission: "Give ambitious players the structure, competition, and community to bring their best game.",
   vision: "Build a name that stands for discipline, courage, and unforgettable competition.",
   email: "nhktamilnadu@gmail.com",
-  phone: "+91 98765 43210",
   discord: "https://discord.gg/fen3pEhAnR",
   instagram: "https://www.instagram.com/nighthawks_ffm?stkn=MXV4Z3Vlc3BwaTc5eg==",
   instagramEsports: "https://www.instagram.com/nhk_esports_ffm?mdxt=MWhvZm80YW4yMjQwaw==",
@@ -176,72 +167,6 @@ export type Tournament = {
 // Never publish sample tournaments or made-up dates, fees, prizes, or team counts.
 export const tournaments: Tournament[] = [];
 
-export const teams = [
-  {
-    slug: "night-hawks-elite",
-    name: "Night Hawks Elite",
-    game: "Example Game",
-    region: "India",
-    description: "Our flagship roster for high-level competitive play and team strategy.",
-    logo: "/images/team-logo-1.png",
-    banner: "/images/team-banner-1.jpg",
-    status: "Active",
-    players: [
-      { name: "Aarav Chawla", role: "IGL", ign: "Aarav", image: "/images/player-1.png" },
-      { name: "Rohit Nair", role: "Entry Fragger", ign: "Rook", image: "/images/player-2.png" },
-      { name: "Suhail Khan", role: "Support", ign: "Mako", image: "/images/player-3.png" },
-    ],
-  },
-  {
-    slug: "midnight-wolves",
-    name: "Midnight Wolves",
-    game: "Battle Arena",
-    region: "South Asia",
-    description: "An agile competitive unit built for quick adaptation and explosive play.",
-    logo: "/images/team-logo-2.png",
-    banner: "/images/team-banner-2.jpg",
-    status: "Active",
-    players: [
-      { name: "Kabir Mehta", role: "Controller", ign: "Vanta", image: "/images/player-4.png" },
-      { name: "Zayan Ali", role: "Duelist", ign: "Jolt", image: "/images/player-5.png" },
-    ],
-  },
-  {
-    slug: "shadow-assemblage",
-    name: "Shadow Assemblage",
-    game: "Multiplayer FPS",
-    region: "India",
-    description: "A growing roster invested in tactical execution and disciplined teamwork.",
-    logo: "/images/team-logo-3.png",
-    banner: "/images/team-banner-3.jpg",
-    status: "Development",
-    players: [
-      { name: "Ishaan Rao", role: "Sniper", ign: "Ghost", image: "/images/player-6.png" },
-    ],
-  },
-];
-
-export type NewsItem = {
-  slug: string;
-  title: string;
-  category: NewsCategory;
-  shortDescription: string;
-  content: string;
-  author: string;
-  publishedDate: string;
-  featured: boolean;
-};
-
-// No news articles are published until real announcements are provided.
-export const newsItems: NewsItem[] = [];
-
-export const partners = [
-  { name: "Frostbyte", website: "https://example.com", description: "Hardware partner", displayOrder: 1, featured: true },
-  { name: "Signal Labs", website: "https://example.com", description: "Performance tech partner", displayOrder: 2, featured: true },
-  { name: "Astra Energy", website: "https://example.com", description: "Energy sponsor", displayOrder: 3, featured: false },
-  { name: "Apex Gear", website: "https://example.com", description: "Equipment partner", displayOrder: 4, featured: false },
-];
-
 export const results = [
   {
     tournament: "Hawks Verse Battle League",
@@ -367,7 +292,7 @@ export const results = [
     tournament: "JALLIKATTU STAR CHAMPIONSHIP",
     position: 1 as const,
     team: "PVS GAMING",
-    teamLogo: "",
+    teamLogo: "/images/champions/pvs-gaming.svg",
     prize: "",
     prizePool: "₹800",
     slots: 24,
@@ -379,7 +304,7 @@ export const results = [
     tournament: "TNFFM ESPORTS S1",
     position: 1 as const,
     team: "N3S ESPORTS",
-    teamLogo: "",
+    teamLogo: "/images/champions/n3s-esports.svg",
     prize: "",
     prizePool: "₹1,000",
     slots: 192,
@@ -389,7 +314,7 @@ export const results = [
   },
 ];
 
-export const homepageSections = [
+
   { title: "Featured Tournament", enabled: true, order: 1 },
   { title: "Upcoming Tournaments", enabled: true, order: 2 },
   { title: "Results", enabled: true, order: 3 },
