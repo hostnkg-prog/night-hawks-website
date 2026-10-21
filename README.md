@@ -47,3 +47,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Publishing a confirmed tournament
+
+The tournament list intentionally starts empty. Add an entry to the `tournaments` array only after the event name, game, schedule, fees, prize pool, format, rules, and team limits have been confirmed by Night Hawks. Do not publish sample/demo events as real competitions.
+
+Before enabling registration, set the confirmed registration dates and status, then add the public Google Forms responder URL (a `forms.gle` link or Google Forms `viewform` URL). Owner/editor links are rejected by the registration-link check. Registration responses remain in Google Forms and its linked Google Sheet; the website does not store them.
