@@ -12,6 +12,14 @@ export default async function TournamentDetailPage({ params }: { params: Promise
     notFound();
   }
 
+  const today = new Date().toISOString().slice(0, 10);
+  const registrationOpen =
+    (tournament.status === "REGISTRATION_OPEN" || tournament.status === "REGISTRATION_CLOSING") &&
+    tournament.registrationStart <= today &&
+    tournament.registrationEnd >= today;
+  const registrationUrl = tournament.registrationUrl.trim();
+  const canRegister = registrationOpen && registrationUrl.length > 0;
+
   return (
     <>
       <SiteHeader />
@@ -28,7 +36,11 @@ export default async function TournamentDetailPage({ params }: { params: Promise
             <div>
               <p className="text-base leading-8 text-[#A8A8A8]">{tournament.description}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={`/register/${tournament.slug}`} className="inline-flex rounded-full bg-[#FFC400] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#090909]">Register Now</Link>
+                {canRegister ? (
+                  <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-[#FFC400] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#090909]">Register Now ↗</a>
+                ) : (
+                  <Link href={`/register/${tournament.slug}`} className="inline-flex rounded-full bg-[#FFC400] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#090909]">Registration Details</Link>
+                )}
                 <Link href="/tournaments" className="inline-flex rounded-full border border-red-700 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#F5F5F5]">Back to Tournaments</Link>
               </div>
             </div>
@@ -89,7 +101,11 @@ export default async function TournamentDetailPage({ params }: { params: Promise
               <div>Team Size: {tournament.teamSize}</div>
               <div>Max Teams: {tournament.maxTeams}</div>
             </div>
-            <Link href={`/register/${tournament.slug}`} className="mt-8 inline-flex rounded-full bg-[#FFC400] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#090909]">Join Tournament</Link>
+            {canRegister ? (
+              <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex rounded-full bg-[#FFC400] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#090909]">Join Tournament ↗</a>
+            ) : (
+              <Link href={`/register/${tournament.slug}`} className="mt-8 inline-flex rounded-full bg-[#FFC400] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#090909]">Registration Details</Link>
+            )}
           </div>
         </section>
       </main>
