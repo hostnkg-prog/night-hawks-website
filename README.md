@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+
+## Tournament registration links
+
+Each tournament has its own `registrationUrl` in `src/data/mock-data.ts`.
+
+1. Create the Google Form for that tournament when you are ready.
+2. Copy the published responder link from Google Forms.
+3. Paste that exact URL into the matching tournament's `registrationUrl` field. Leave it as an empty string until the real form exists.
+4. Set the tournament's registration status to `REGISTRATION_OPEN` (or `REGISTRATION_CLOSING`) and update `registrationStart` / `registrationEnd` to the real registration dates.
+5. Commit the changes to the development branch and check the preview before merging to `main`.
+
+The website only links to the form; it does not store registration responses. Google Forms and its linked Google Sheet manage submissions. A form link is only shown as an active registration action while the tournament status and registration dates allow entries. Never put an edit/owner URL in `registrationUrl`; use the public responder link.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
