@@ -22,28 +22,39 @@ export default function TournamentsPage() {
             {listedTournaments.map((tournament) => {
               const registration = getRegistrationState(tournament);
               return (
-                <article key={tournament.slug} className="flex h-full flex-col rounded-3xl border border-red-900/80 bg-[#12070b] p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="rounded-full border border-[#FFC400]/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFC400]">
+                <article key={tournament.slug} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-red-900/80 bg-[#12070b] transition duration-200 hover:-translate-y-1 hover:border-[#FFC400]/60">
+                  <div className="relative aspect-[16/9] overflow-hidden border-b border-red-900/60 bg-[radial-gradient(circle_at_top_left,_rgba(196,0,0,0.28),_transparent_45%),linear-gradient(135deg,#240506,#12070b_60%,#090909)]">
+                    {tournament.posterUrl ? (
+                      <img src={tournament.posterUrl} alt={`${tournament.name} tournament poster`} className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]" />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center px-5 text-center">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#FFC400]">Night Hawks Esports</span>
+                        <span className="mt-3 max-w-full text-xl font-black uppercase leading-tight text-[#F5F5F5]">{tournament.name}</span>
+                        <span className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[#A8A8A8]">Official tournament poster</span>
+                      </div>
+                    )}
+                    <span className="absolute left-4 top-4 rounded-full border border-[#FFC400]/30 bg-[#090909]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFC400]">
                       {tournament.status.replaceAll("_", " ")}
                     </span>
-                    <span className="text-xs text-[#A8A8A8]">{tournament.game}</span>
                   </div>
-                  <h2 className="mt-5 text-2xl font-black text-[#F5F5F5]">{tournament.name}</h2>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-[#A8A8A8]">{tournament.shortDescription}</p>
-                  <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-red-900/60 pt-5">
-                    <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Prize pool</dt><dd className="mt-1 font-bold text-[#F5F5F5]">{tournament.prizePool}</dd></div>
-                    <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Entry fee</dt><dd className="mt-1 font-bold text-[#F5F5F5]">{tournament.entryFee}</dd></div>
-                    <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Tournament dates</dt><dd className="mt-1 text-sm text-[#F5F5F5]">{formatIndiaDate(tournament.tournamentStart)} – {formatIndiaDate(tournament.tournamentEnd)}</dd></div>
-                    <div><dt className="text-[10px] uppercase tracking-[0.16em] text-[#FFC400]">Team size</dt><dd className="mt-1 text-sm text-[#F5F5F5]">{tournament.teamSize} players</dd></div>
-                  </dl>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href={`/tournaments/${tournament.slug}`} className="inline-flex rounded-full border border-red-700 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#F5F5F5]">View details</Link>
-                    {registration.canRegister ? (
-                      <a href={tournament.registrationUrl.trim()} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-[#FFC400] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#090909]">Register ↗</a>
-                    ) : (
-                      <Link href={`/register/${tournament.slug}`} className="inline-flex rounded-full bg-[#FFC400] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#090909]">Registration info</Link>
-                    )}
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A8A8A8]">{tournament.game}</p>
+                    <h2 className="mt-2 text-2xl font-black leading-tight text-[#F5F5F5]">{tournament.name}</h2>
+                    <p className="mt-3 text-sm leading-6 text-[#A8A8A8]">{tournament.shortDescription}</p>
+                    <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-red-900/60 pt-5">
+                      <div><dt className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8]">Tournament date</dt><dd className="mt-1 text-sm font-bold text-[#F5F5F5]">{formatIndiaDate(tournament.tournamentStart)}</dd></div>
+                      <div><dt className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8]">Registration starts</dt><dd className="mt-1 text-sm font-bold text-[#F5F5F5]">{formatIndiaDate(tournament.registrationStart)}</dd></div>
+                      <div><dt className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8]">Slots</dt><dd className="mt-1 text-sm font-bold text-[#F5F5F5]">{typeof tournament.registeredTeams === "number" ? `${tournament.registeredTeams} / ${tournament.maxTeams} teams filled` : `${tournament.maxTeams} teams available`}</dd></div>
+                      <div><dt className="text-[10px] uppercase tracking-[0.14em] text-[#A8A8A8]">Registration</dt><dd className="mt-1 text-sm font-bold text-[#FFC400]">{registration.canRegister ? "Open now" : tournament.status.replaceAll("_", " ")}</dd></div>
+                    </dl>
+                    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <Link href={`/tournaments/${tournament.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-red-700 px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.12em] text-[#F5F5F5] hover:border-[#FFC400]">Tournament details</Link>
+                      {registration.canRegister ? (
+                        <a href={tournament.registrationUrl.trim()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFC400] px-4 py-3 text-center text-xs font-black uppercase tracking-[0.12em] text-[#090909] hover:bg-[#ffda4a]">Register Here ↗</a>
+                      ) : (
+                        <Link href={`/register/${tournament.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFC400] px-4 py-3 text-center text-xs font-black uppercase tracking-[0.12em] text-[#090909] hover:bg-[#ffda4a]">Registration info</Link>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
