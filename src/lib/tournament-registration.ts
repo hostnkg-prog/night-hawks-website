@@ -18,7 +18,7 @@ function indiaToday(): string {
 }
 
 export function formatIndiaDate(date: string): string {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return date;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
   const parsed = new Date(`${date}T12:00:00+05:30`);
   if (Number.isNaN(parsed.getTime())) return date;
   return new Intl.DateTimeFormat("en-IN", {
