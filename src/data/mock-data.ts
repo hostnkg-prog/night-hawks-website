@@ -137,6 +137,10 @@ export const leadershipGroups = [
 export type Tournament = {
   slug: string;
   name: string;
+  /** Optional path or URL to the official tournament poster. */
+  posterUrl?: string;
+  /** Set only when the current registered-team count is tracked accurately. */
+  registeredTeams?: number;
   game: string;
   status: TournamentStatus;
   registrationUrl: string;
